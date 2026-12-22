@@ -1,0 +1,9 @@
+{
+  "name": "ai-sales-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bangla AI sales agent for online shops: inbox, orders, courier, store, billing",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=22.13" }
+}
