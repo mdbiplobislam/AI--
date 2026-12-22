@@ -364,9 +364,14 @@ async function reply(shop, conv, text, media) {
 module.exports = { reply, transcribe, live, rank };
 
 };
+const PLANS = {
+  starter: { name: 'স্টার্টার', price: 999, month: 1000, day: 50, products: 50, team: 1, channels: ['facebook', 'website'], pro: false },
+  business: { name: 'বিজনেস', price: 1999, month: 3000, day: 150, products: 500, team: 3, channels: ['facebook', 'instagram', 'whatsapp', 'telegram', 'website'], pro: true },
+  enterprise: { name: 'এন্টারপ্রাইজ', price: 4999, month: 10000, day: 500, products: 1e6, team: 1e6, channels: ['facebook', 'instagram', 'whatsapp', 'telegram', 'website'], pro: true }
+};
 const D=require('./db'),AI=require('./ai'),shop={id:1,name:'নমুনা ফ্যাশন হাউস',type:'পোশাক',settings:'{}'},log=[],real=window.fetch.bind(window),J=o=>new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}});
 window.fetch=async(u,o)=>{const p=new URL(u,location.href).pathname;
- if(p==='/api/public')return J({brand:'GrowUp AI',phone:'',address:'',socials:{website:'https://mdbiplob.com'},trial_days:7,plans:[]});
+ if(p==='/api/public')return J({brand:'GrowUp AI',phone:'',address:'',socials:{website:'https://mdbiplob.com',facebook:'https://www.facebook.com/mdbiplob.com.bd/',instagram:'https://www.instagram.com/md_biplob_seo/',youtube:'https://www.youtube.com/@MdBiplobMarketing',linkedin:'https://www.linkedin.com/in/md-biplob-seo-specialist/'},trial_days:7,plans:Object.entries(PLANS).map(([id,p])=>({id,...p}))});
  if(p!=='/api/w/demo')return real(u,o);
  if(!o)return J({name:shop.name,assistant:''});
  const b=JSON.parse(o.body),n=log.length;log.push({id:n+1,who:'customer',text:b.text});await new Promise(r=>setTimeout(r,650));log.push({id:n+2,who:'ai',text:await AI.reply(shop,D.conv,b.text)});return J({messages:log.filter(m=>m.id>b.after)})};})();
